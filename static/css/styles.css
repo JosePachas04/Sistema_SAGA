@@ -1,0 +1,108 @@
+/* VARIABLES Y CONFIGURACIÓN GENERAL */
+:root { 
+    --sidebar-width: 250px; 
+    --primary: #4e73df; 
+    --secondary: #858796;
+    --bg: #f8f9fc; 
+    --sidebar-bg: #2c3e50;
+    --card-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+}
+
+body { 
+    background-color: var(--bg); 
+    font-family: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif; 
+    overflow-x: hidden; 
+}
+
+/* SIDEBAR */
+.sidebar { 
+    width: var(--sidebar-width); 
+    position: fixed; 
+    top: 0; left: 0; height: 100vh; 
+    background: var(--sidebar-bg); 
+    color: white; 
+    padding-top: 1rem; 
+    z-index: 1000; 
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .nav-link { 
+    color: rgba(255,255,255,0.8); 
+    margin-bottom: 5px; 
+    transition: all 0.3s; 
+    border-radius: 5px;
+    margin: 0 10px;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active { 
+    color: #fff; 
+    background: rgba(255,255,255,0.15); 
+    font-weight: 600;
+}
+
+/* CONTENIDO PRINCIPAL */
+.main-content { 
+    margin-left: var(--sidebar-width); 
+    padding: 2rem; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+/* TARJETAS KPI */
+.card-kpi { 
+    border-left: 5px solid; 
+    transition: transform 0.2s; 
+    border-radius: 10px; 
+    background: white;
+    margin-bottom: 1.5rem;
+}
+
+.card-kpi:hover { 
+    transform: translateY(-5px); 
+    box-shadow: var(--card-shadow); 
+}
+
+.kpi-icon { 
+    opacity: 0.4; 
+    font-size: 2.5rem; 
+}
+
+/* BARRA DE FILTROS */
+.filter-bar { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+    margin-bottom: 25px; 
+}
+
+/* GRÁFICOS Y TARJETAS */
+.card-header { 
+    background: white; 
+    border-bottom: 1px solid #e3e6f0; 
+    padding: 1rem 1.25rem;
+}
+
+.chart-container { 
+    position: relative; 
+    height: 300px; 
+    width: 100%; 
+}
+
+/* FOOTER */
+.footer {
+    margin-top: auto;
+    padding: 1.5rem 0;
+    color: #858796;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid #e3e6f0;
+    background: white;
+}
+
+/* UTILIDADES DE TEXTO */
+.text-primary-custom { color: var(--primary); }
+.fw-bold { font-weight: 700 !important; }

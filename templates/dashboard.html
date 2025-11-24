@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SAGA | Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar p-3">
+        <h4 class="mb-4 text-center fw-bold"><i class="fas fa-heartbeat"></i> SAGA SALUD</h4>
+        <div class="text-center mb-4 text-white-50 small"><i class="fas fa-user-circle"></i> {{ usuario }}</div>
+        <hr class="text-white-50">
+        <nav class="nav flex-column flex-grow-1">
+            <a href="/dashboard" class="nav-link active"><i class="fas fa-chart-pie me-2"></i> Dashboard</a>
+            <a href="/fidelizacion" class="nav-link"><i class="fas fa-users me-2"></i> Fidelización</a>
+            <a href="#" class="nav-link"><i class="fas fa-cogs me-2"></i> Configuración</a>
+        </nav>
+        <a href="/logout" class="btn btn-outline-warning mt-auto w-100"><i class="fas fa-sign-out-alt me-2"></i> Salir</a>
+    </div>
+
+    <div class="main-content">
+        <div class="filter-bar bg-white p-3 rounded shadow-sm mb-4">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-2"><label class="form-label fw-bold small">Año</label><select id="filtroAnio" class="form-select form-select-sm"><option value="Todos">Todos</option></select></div>
+                <div class="col-md-2"><label class="form-label fw-bold small">EESS</label><select id="filtroEess" class="form-select form-select-sm"><option value="Todos">Todos</option></select></div>
+                <div class="col-md-3"><label class="form-label fw-bold small">Servicio</label><select id="filtroServicio" class="form-select form-select-sm"><option value="Todos">Todos</option></select></div>
+                <div class="col-md-2"><label class="form-label fw-bold small">Inicio</label><input type="date" id="fechaInicio" class="form-control form-control-sm"></div>
+                <div class="col-md-2"><label class="form-label fw-bold small">Fin</label><input type="date" id="fechaFin" class="form-control form-control-sm"></div>
+                <div class="col-md-1"><button onclick="cargarDatos()" class="btn btn-primary btn-sm w-100"><i class="fas fa-filter"></i></button></div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6"><div class="card card-kpi border-primary h-100 py-2"><div class="card-body"><div class="text-xs fw-bold text-primary text-uppercase mb-1">Total Atenciones</div><div class="h3 mb-0 fw-bold text-gray-800" id="kpi-total">...</div></div></div></div>
+            <div class="col-xl-3 col-md-6"><div class="card card-kpi border-success h-100 py-2"><div class="card-body"><div class="text-xs fw-bold text-success text-uppercase mb-1">Pacientes Únicos</div><div class="h3 mb-0 fw-bold text-gray-800" id="kpi-pacientes">...</div></div></div></div>
+            <div class="col-xl-3 col-md-6"><div class="card card-kpi border-info h-100 py-2"><div class="card-body"><div class="text-xs fw-bold text-info text-uppercase mb-1">Médicos Únicos</div><div class="h3 mb-0 fw-bold text-gray-800" id="kpi-medicos">...</div></div></div></div>
+            <div class="col-xl-3 col-md-6"><div class="card card-kpi border-warning h-100 py-2"><div class="card-body"><div class="text-xs fw-bold text-warning text-uppercase mb-1">EESS Activos</div><div class="h3 mb-0 fw-bold text-gray-800" id="kpi-eess">...</div></div></div></div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-lg-8"><div class="card shadow mb-4">
+                <div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Cantidad de FUAS por Periodo</h6></div>
+                <div class="card-body"><div class="chart-container"><canvas id="chartMensual"></canvas></div></div>
+            </div></div>
+            <div class="col-lg-4"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Distribución por Edad</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartEdad"></canvas></div></div></div></div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-lg-6"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Atenciones por Género</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartGenero"></canvas></div></div></div></div>
+            <div class="col-lg-6"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Tipo de Prestación</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartPrestacion"></canvas></div></div></div></div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-lg-6"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Top Servicios</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartServicios"></canvas></div></div></div></div>
+            <div class="col-lg-6"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Top EESS (Demanda)</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartEess"></canvas></div></div></div></div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-lg-6"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Top Médicos</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartMedicos"></canvas></div></div></div></div>
+            <div class="col-lg-6"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Pacientes Únicos por EESS</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartPacientesEess"></canvas></div></div></div></div>
+        </div>
+        
+        <footer class="footer"><div class="container my-auto"><div class="copyright text-center my-auto"><span>Copyright &copy; 2025 Centro de Salud Sunampe - <strong>Ing. Jose Pachas Espino</strong></span></div></div></footer>
+    </div>
+
+    <script>
+        const charts = {};
+        let cargando = false;
+        async function cargarDatos() {
+            if(cargando) return; cargando=true; document.body.style.cursor='wait';
+            const params = new URLSearchParams({
+                anio: document.getElementById('filtroAnio').value,
+                eess: document.getElementById('filtroEess').value,
+                servicio: document.getElementById('filtroServicio').value,
+                inicio: document.getElementById('fechaInicio').value,
+                fin: document.getElementById('fechaFin').value,
+                t: new Date().getTime()
+            });
+            try {
+                const res = await fetch(`/api/datos?${params}`);
+                const data = await res.json();
+                if(!data.error) actualizarDashboard(data);
+            } catch(e){console.error(e);}
+            finally {cargando=false; document.body.style.cursor='default';}
+        }
+
+        function actualizarDashboard(data) {
+            if(data.kpis) {
+                document.getElementById('kpi-total').innerText=data.kpis.total;
+                document.getElementById('kpi-pacientes').innerText=data.kpis.pacientes;
+                document.getElementById('kpi-medicos').innerText=data.kpis.medicos;
+                document.getElementById('kpi-eess').innerText=data.kpis.eess;
+            }
+            if(data.filtros) {
+                if(document.getElementById('filtroAnio').options.length<=1) llenarSelect('filtroAnio',data.filtros.anios);
+                if(document.getElementById('filtroEess').options.length<=1) llenarSelect('filtroEess',data.filtros.eess);
+                if(document.getElementById('filtroServicio').options.length<=1) llenarSelect('filtroServicio',data.filtros.servicios);
+            }
+            if(data.graficos) {
+                const c = data.graficos;
+                // CAMBIO A BARRAS ('bar')
+                crearGrafico('chartMensual','bar','Atenciones',c.mensual,'#4e73df');
+                crearGrafico('chartEdad','bar','Pacientes',c.edad,'#4e73df');
+                crearGrafico('chartGenero','doughnut','Cantidad',c.genero,['#36b9cc','#e74a3b']);
+                crearGrafico('chartPrestacion','pie','Cantidad',c.prestacion,['#4e73df','#1cc88a','#f6c23e','#e74a3b']);
+                crearGrafico('chartServicios','bar','Solicitudes',c.servicios,'#4e73df',true);
+                crearGrafico('chartEess','bar','Atenciones',c.eess,'#1cc88a',true);
+                crearGrafico('chartMedicos','bar','Atenciones',c.medicos,'#f6c23e',true);
+                crearGrafico('chartPacientesEess','bar','Pacientes',c.pacientes_eess,'#858796',true);
+            }
+        }
+        function llenarSelect(id,o){const s=document.getElementById(id); if(o)o.forEach(x=>s.add(new Option(x,x)));}
+        function crearGrafico(id,t,l,d,c,h=false){const ctx=document.getElementById(id).getContext('2d');if(charts[id])charts[id].destroy();charts[id]=new Chart(ctx,{type:t,data:{labels:d.labels,datasets:[{label:l,data:d.values,backgroundColor:c,borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:h?'y':'x',plugins:{legend:{display:t==='pie'||t==='doughnut',position:'bottom'}}}});}
+        document.addEventListener('DOMContentLoaded',cargarDatos);
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Archivos de sistema y temporales
+__pycache__/
+*.pyc
+*.log
+
+# Entornos virtuales
+venv/
+env/
+
+# Variables de entorno (SEGURIDAD)
+.env
+
+# Carpetas de IDE
+.vscode/
+.idea/

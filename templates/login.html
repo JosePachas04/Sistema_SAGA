@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login SAGA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); overflow: hidden; }
+        .card-header { background-color: #fff; border-bottom: none; padding-top: 2rem; text-align: center; }
+        .btn-primary { background-color: #764ba2; border: none; }
+        .btn-primary:hover { background-color: #5a3782; }
+    </style>
+</head>
+<body>
+    <div class="card" style="width: 400px;">
+        <div class="card-header">
+            <h3>Sistema SAGA</h3>
+            <p class="text-muted">Ingreso Seguro</p>
+        </div>
+        <div class="card-body p-4">
+            {% if error %}
+                <div class="alert alert-danger text-center">{{ error }}</div>
+            {% endif %}
+            <form action="/login" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Usuario</label>
+                    <input type="text" name="username" class="form-control" placeholder="admin" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">Entrar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
