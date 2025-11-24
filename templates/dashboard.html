@@ -16,7 +16,8 @@
         <nav class="nav flex-column flex-grow-1">
             <a href="/dashboard" class="nav-link active"><i class="fas fa-chart-pie me-2"></i> Dashboard</a>
             <a href="/fidelizacion" class="nav-link"><i class="fas fa-users me-2"></i> Fidelización</a>
-            <a href="#" class="nav-link"><i class="fas fa-cogs me-2"></i> Configuración</a>
+            <a href="/referencias" class="nav-link"><i class="fas fa-ambulance me-2"></i> Referencias</a>
+            <a href="/configuracion" class="nav-link"><i class="fas fa-cogs me-2"></i> Configuración</a>
         </nav>
         <a href="/logout" class="btn btn-outline-warning mt-auto w-100"><i class="fas fa-sign-out-alt me-2"></i> Salir</a>
     </div>
@@ -41,10 +42,7 @@
         </div>
 
         <div class="row mb-4">
-            <div class="col-lg-8"><div class="card shadow mb-4">
-                <div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Cantidad de FUAS por Periodo</h6></div>
-                <div class="card-body"><div class="chart-container"><canvas id="chartMensual"></canvas></div></div>
-            </div></div>
+            <div class="col-lg-8"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Cantidad de FUAS por Periodo</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartMensual"></canvas></div></div></div></div>
             <div class="col-lg-4"><div class="card shadow mb-4"><div class="card-header py-3"><h6 class="m-0 fw-bold text-primary">Distribución por Edad</h6></div><div class="card-body"><div class="chart-container"><canvas id="chartEdad"></canvas></div></div></div></div>
         </div>
         <div class="row mb-4">
@@ -98,7 +96,6 @@
             }
             if(data.graficos) {
                 const c = data.graficos;
-                // CAMBIO A BARRAS ('bar')
                 crearGrafico('chartMensual','bar','Atenciones',c.mensual,'#4e73df');
                 crearGrafico('chartEdad','bar','Pacientes',c.edad,'#4e73df');
                 crearGrafico('chartGenero','doughnut','Cantidad',c.genero,['#36b9cc','#e74a3b']);

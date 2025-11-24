@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SAGA | Configuración</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="sidebar p-3">
+        <h4 class="mb-4 text-center fw-bold"><i class="fas fa-heartbeat"></i> SAGA SALUD</h4>
+        <div class="text-center mb-4 text-white-50 small"><i class="fas fa-user-circle"></i> {{ usuario }}</div>
+        <hr class="text-white-50">
+        <nav class="nav flex-column flex-grow-1">
+            <a href="/dashboard" class="nav-link"><i class="fas fa-chart-pie me-2"></i> Dashboard</a>
+            <a href="/fidelizacion" class="nav-link"><i class="fas fa-users me-2"></i> Fidelización</a>
+            <a href="/referencias" class="nav-link"><i class="fas fa-ambulance me-2"></i> Referencias</a>
+            <a href="/configuracion" class="nav-link active"><i class="fas fa-cogs me-2"></i> Configuración</a>
+        </nav>
+        <a href="/logout" class="btn btn-outline-warning mt-auto w-100"><i class="fas fa-sign-out-alt me-2"></i> Salir</a>
+    </div>
+
+    <div class="main-content">
+        <h2 class="h3 text-gray-800 fw-bold mb-4">Gestión de Datos</h2>
+
+        {% if msg %}
+            <div class="alert alert-{{ tipo }} alert-dismissible fade show">
+                {{ msg }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endif %}
+
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 bg-white">
+                <h6 class="m-0 fw-bold text-primary"><i class="fas fa-upload"></i> Carga Clasificada</h6>
+            </div>
+            <div class="card-body">
+                <form action="/subir_archivo" method="POST" enctype="multipart/form-data">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 text-center p-5 border border-2 border-dashed rounded bg-light">
+                            
+                            <div class="mb-4 text-start w-75 mx-auto">
+                                <label class="form-label fw-bold text-secondary">¿Qué vas a subir?</label>
+                                <select name="tipo_carga" class="form-select form-select-lg shadow-sm" required>
+                                    <option value="" selected disabled>-- Selecciona una opción --</option>
+                                    <option value="ATENCIONES">📂 Atenciones (FUAS)</option>
+                                    <option value="REFERENCIAS">🚑 Referencias Médicas</option>
+                                </select>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <i class="fas fa-file-csv fa-3x text-secondary mb-3"></i>
+                            <h5 class="text-dark">Selecciona el archivo CSV</h5>
+                            <input type="file" name="archivo_csv" class="form-control w-75 mx-auto mt-3" accept=".csv, .txt" required>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success fw-bold px-5">
+                            <i class="fas fa-cloud-upload-alt me-2"></i> Cargar al Sistema
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="alert alert-info shadow-sm">
+            <h6 class="alert-heading fw-bold"><i class="fas fa-info-circle"></i> Nota</h6>
+            <p class="mb-0 small">El sistema guardará el archivo en la carpeta correspondiente y el Monitor iniciará el procesamiento automáticamente.</p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
